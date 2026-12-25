@@ -74,9 +74,10 @@ next.config.mjs        images.unoptimized = true (no image optimizer / sharp nee
   (`PHONE_DISPLAY`, `PHONE_HREF`, `MAPS_URL`), and the `PILLARS`, `SVC_CUSTOM`, `SVC_WARDROBE`,
   `STEPS`, `FOOTER_LINKS` arrays. Gallery items are in `app/components/Gallery.js` (`ITEMS`);
   header links in `app/components/Header.js` (`LINKS`).
-- **Colours and type:** CSS custom properties at the top of `app/globals.css`
-  (`--cream`, `--paper`, `--ink`, `--wood`, `--wood-dark`, `--gold-soft`, …). Breakpoints are
-  mobile-first at 480 / 620 / 640 / 760 / 920 / 1000 / 1120 px.
+- **Colours and type:** dark warm palette built from CSS custom properties at the top of
+  `app/globals.css`: surfaces `--cream`, `--paper`, `--surface`, `--deep`; text `--ink`,
+  `--ink-2`, `--muted`; copper accents `--wood`, `--wood-dark`, `--gold-soft`; borders `--line`,
+  `--line-strong`. Breakpoints are mobile-first at 480 / 620 / 640 / 760 / 920 / 1000 / 1120 px.
 - **Images:** drop replacements into `public/images/` using the same file names. Gallery images
   are 900×1126 (4:5); hero and about are landscape with `object-fit: cover`. Real project photos
   can replace the stand-ins — remember to remove the "Shembull" badges from `Gallery.js` once
@@ -97,8 +98,9 @@ next.config.mjs        images.unoptimized = true (no image optimizer / sharp nee
 
 ## Verification
 
-Checked with a headless-Chrome CDP script (92 checks) against the production build at
+Checked with a headless-Chrome CDP script (94 checks) against the production build at
 360, 390, 768, 920, 980, 1024, 1100, 1199, 1280 and 1440 px: content and honesty checks,
-overflow, sticky header/scroll-spy, reveal-on-scroll, image loading, lightbox and mobile-menu
+dark-theme palette and text contrast (all key elements >= 4.5:1), overflow,
+sticky header/scroll-spy, reveal-on-scroll, image loading, lightbox and mobile-menu
 interaction, phone-link counts, reduced motion — all passing, with zero console errors, zero
 failed requests and zero external hosts contacted.
